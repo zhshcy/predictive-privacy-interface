@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quantifying Privacy Harm via Predictive Privacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="heroTop">
+        <div>
+          <div class="badge">Illustration page</div>
+          <h1>Quantifying Privacy Harm via Predictive Privacy</h1>
+          <p class="subtitle">
+            Predictive privacy represents people as probabilistic attribute sets and treats inference as an explicit step in the model.
+          </p>
+
+          <div class="meta">
+            <div class="authors">
+              <span class="muted">Authors:</span>
+              <span>Shreya Kochar, Zhibin Shen, Steven M. Bellovin</span>
+            </div>
+          </div>
+
+          <div class="chips">
+            <span class="chip">Predictive Privacy</span>
+            <span class="chip">Inference</span>
+            <span class="chip">Harm</span>
+            <span class="chip">Standing</span>
+          </div>
+
+          <div class="btnrow">
+            <a class="btn" href="https://github.com/skochar1/PredictivePrivacy" target="_blank" rel="noreferrer">Code and data</a>
+          </div>
+        </div>
+
+        <figure class="media teaser">
+          <div class="ph">
+            <div class="phTitle">Image</div>
+            <div class="phBody">File: <span class="mono">img/100_avg_Q1.png</span></div>
+          </div>
+          <img src="img/100_avg_Q1.png" alt="Average harm score plot from the paper" loading="lazy" />
+          <figcaption>Average harm scores from Question 1 in Survey I.</figcaption>
+        </figure>
+      </div>
+
+      <nav class="pillnav" aria-label="Section navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#contrib">Deliverables</a>
+        <a href="#model">Predictive privacy model</a>
+        <a href="#harm">Harm model</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#use">Applying predictive privacy</a>
+        <a href="#standing">Standing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="content">
+    <section id="abstract" class="section">
+      <div class="card">
+        <h2>Abstract</h2>
+        <p class="lead">
+          Traditional privacy regulation concentrates on PII that is collected.
+          This paper models privacy in settings where inferences are drawn from data via machine learning.
+          The model includes a nonanalytic harm function.
+          The paper estimates this function via supervised learning trained on labels from a large scale survey.
+          The result is a way to quantify harm from disclosures and breaches.
+          The paper illustrates these measurements to prove that privacy harms can support standing in court.
+        </p>
+      </div>
+    </section>
+
+    <section id="contrib" class="section">
+      <div class="grid2">
+        <div class="card">
+          <h2>Deliverables</h2>
+          <ul class="bullets">
+            <li>Defines predictive privacy to cover harms connected to inferred attributes.</li>
+            <li>Represents each person as an attribute set and defines operations on databases of attribute sets.</li>
+            <li>Models inference as a mapping that augments observed attributes with probabilistic predictions.</li>
+            <li>Estimates perceived harm with survey responses and supervised learning.</li>
+            <li>Applies the measured harms to the standing problem in privacy litigation.</li>
+          </ul>
+        </div>
+
+        <figure class="media">
+          <div class="ph">
+            <div class="phTitle">Image</div>
+            <div class="phBody">File: <span class="mono">img/5.1.png</span></div>
+          </div>
+          <img src="img/5.1.png" alt="Clustering visualization from the paper" loading="lazy" />
+          <figcaption>Clustering of synthetic profiles after dimensionality reduction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="model" class="section">
+      <div class="card">
+        <h2>Predictive privacy model</h2>
+        <p class="mutedBlock">
+          Each individual is represented by an attribute set A, called an aset.
+          An attribute is a triple a_i = &lt;n_i, v_i, p_i&gt; consisting of a name, a value, and a probability.
+          A database is a collection of asets.
+          Standard operations such as join and union apply to collections of asets.
+          Joins can rely on heuristic matching and would reduce certainty, which is captured by smaller p values.
+          Inference is modeled as a machine learning function M: A -&gt; A' where A is a subset of A'.
+          The attributes in A' that are not in A are inferred facts and typically have probabilities less than 1.
+        </p>
+
+        <div class="kpiRow">
+          <div class="kpi">
+            <div class="kpiTop">Representation</div>
+            <div class="kpiMain">Aset A</div>
+            <div class="kpiSub">Triples &lt;n, v, p&gt;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiTop">Database operations</div>
+            <div class="kpiMain">Select, join, union</div>
+            <div class="kpiSub">Over collections of asets</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiTop">Inference</div>
+            <div class="kpiMain"><span class="mono">M: A -&gt; A'</span></div>
+            <div class="kpiSub">Adds facts with p &lt; 1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harm" class="section">
+      <div class="grid2">
+        <div class="card">
+          <h2>Harm model</h2>
+          <p class="mutedBlock">
+            Harm is defined on subsets of an attribute set because integrations of attributes matter.
+            Harm depends on who gains access to the information and the context in which it is put.
+            Harm probably changes over time as audiences and norms change.
+            The paper deems the harm function as a goal for estimation rather than a closed form illustration.
+          </p>
+        </div>
+
+        <figure class="media">
+          <div class="ph">
+            <div class="phTitle">Image</div>
+            <div class="phBody">File: <span class="mono">img/5.2.png</span></div>
+          </div>
+          <img src="img/5.2.png" alt="Metric applied in synthetic profile construction" loading="lazy" />
+          <figcaption>Metric used during synthetic profile construction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="card">
+        <h2>Method</h2>
+        <p class="mutedBlock">
+          The study uses synthetic profiles based on a Pew Research dataset built from nine surveys.
+          Participants rated scenario harm for a synthetic person on a five point Likert scale.
+          Survey I compares a control condition to treatments that add health, financial, and other sensitive attributes.
+          Survey II varies uncertainty by presenting inference confidence at 50 percent and 75 percent.
+          The labeled responses are gathered to train supervised models that approximate harm.
+        </p>
+
+        <div class="callouts">
+          <div class="callout">
+            <div class="calloutTitle">Survey I</div>
+            <div class="calloutBody">Control condition and sensitivity treatments.</div>
+          </div>
+          <div class="callout">
+            <div class="calloutTitle">Survey II</div>
+            <div class="calloutBody">Confidence shown at 50 percent and 75 percent.</div>
+          </div>
+          <div class="callout">
+            <div class="calloutTitle">Learning</div>
+            <div class="calloutBody">Supervised models trained on harm labels.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="card">
+        <div class="sectionHead">
+          <h2>Results</h2>
+          <div class="hint">Use arrows or swipe.</div>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <button class="carBtn" data-prev aria-label="Previous">←</button>
+
+          <div class="carStage" aria-live="polite">
+            <figure class="carSlide is-active media">
+              <div class="ph">
+                <div class="phTitle">Image</div>
+                <div class="phBody">File: <span class="mono">img/100_drb_Q1_v3.png</span></div>
+              </div>
+              <img src="img/100_drb_Q1_v3.png" alt="Result plot from the paper" loading="lazy" />
+              <figcaption>Harm scores for Survey I across groups and scenarios.</figcaption>
+            </figure>
+
+            <figure class="carSlide media">
+              <div class="ph">
+                <div class="phTitle">Image</div>
+                <div class="phBody">File: <span class="mono">img/100_drb_v4_qtn.png</span></div>
+              </div>
+              <img src="img/100_drb_v4_qtn.png" alt="Result plot from the paper" loading="lazy" />
+              <figcaption>Harm scores under different access contexts and confidence settings.</figcaption>
+            </figure>
+          </div>
+
+          <button class="carBtn" data-next aria-label="Next">→</button>
+        </div>
+
+        <p class="mutedBlock">
+          The survey data show that harm ratings change with the kind of information involved and with who has access.
+          Ratings differ across subpopulations in the synthetic profiles.
+          Confidence statements about inferred attributes change ratings, and the change depends on context.
+        </p>
+      </div>
+    </section>
+
+    <section id="use" class="section">
+      <div class="card">
+        <h2>Applying predictive privacy</h2>
+        <p class="mutedBlock">
+          The model explains why anonymized releases are possibly still be harmful when inference can recover sensitive attributes.
+          It also distinguishes cases where deanonymization increases harm because PII emerges in A' but not in A.
+          The paper relates this framework to k anonymity and to differential privacy by connecting privacy parameters to reduced certainty.
+        </p>
+      </div>
+    </section>
+
+    <section id="standing" class="section">
+      <div class="card">
+        <h2>Standing</h2>
+        <p class="mutedBlock">
+          The paper proves that privacy injuries are often treated as speculative in litigation.
+          The survey results report substantial perceived harm for common disclosure and breach scenarios.
+        </p>
+      </div>
+    </section>
+
+    <footer class="siteFoot"></footer>
+  </main>
+
+  <button class="topBtn" id="topBtn" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
